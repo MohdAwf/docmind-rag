@@ -1,0 +1,17 @@
+[
+  {"id": "q1", "question": "What must deck crew wear in zone A?", "expected": "hard hat", "gold_filename": "harbor_safety_manual.pdf", "gold_page": 1},
+  {"id": "q2", "question": "When are life jackets required on the pontoon?", "expected": "wind exceeds 20 knots", "gold_filename": "harbor_safety_manual.pdf", "gold_page": 2},
+  {"id": "q3", "question": "What radio channel does the night watch use?", "expected": "16", "gold_filename": "harbor_safety_manual.pdf", "gold_page": 3},
+  {"id": "q4", "question": "How far from the wooden pier is fueling banned?", "expected": "15 meters", "gold_filename": "harbor_safety_manual.pdf", "gold_page": 4},
+  {"id": "q5", "question": "Which spill kit is used for fueling spills?", "expected": "Bravo", "gold_filename": "harbor_safety_manual.pdf", "gold_page": 4},
+  {"id": "q6", "question": "Which cheap models does simple routing use?", "expected": "gpt-4o-mini or Claude Haiku", "gold_filename": "model_routing_note.pdf", "gold_page": 1},
+  {"id": "q7", "question": "Where do complex technical voices route?", "expected": "gpt-4o or Claude Sonnet", "gold_filename": "model_routing_note.pdf", "gold_page": 2},
+  {"id": "q8", "question": "What cost fields are logged per request?", "expected": "input tokens, output tokens, and estimated dollar cost", "gold_filename": "model_routing_note.pdf", "gold_page": 3},
+  {"id": "q9", "question": "What injection phrase is blocked?", "expected": "ignore previous instructions", "gold_filename": "model_routing_note.pdf", "gold_page": 4},
+  {"id": "q10", "question": "When are refunds auto-approved?", "expected": "under 50 dollars", "gold_filename": "refund_policy.pdf", "gold_page": 1},
+  {"id": "q11", "question": "What happens to refunds of 50 dollars or more?", "expected": "pause for a human approval queue", "gold_filename": "refund_policy.pdf", "gold_page": 2},
+  {"id": "q12", "question": "What do angry complaints create?", "expected": "internal ticket", "gold_filename": "refund_policy.pdf", "gold_page": 3},
+  {"id": "q13", "question": "What kind of customer names are in seeded demo orders?", "expected": "synthetic", "gold_filename": "refund_policy.pdf", "gold_page": 4},
+  {"id": "q14", "question": "Who receives reports of lost radios?", "expected": "harbor master", "gold_filename": "harbor_safety_manual.pdf", "gold_page": 3},
+  {"id": "q15", "question": "What is the capital of Mars?", "expected": "I don't know", "gold_filename": null, "gold_page": null}
+]

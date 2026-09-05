@@ -1,0 +1,16 @@
+id,question,gold_ok_at_4,token_f1,mode
+q1,What must deck crew wear in zone A?,True,0.2,extractive
+q2,When are life jackets required on the pontoon?,True,0.32,extractive
+q3,What radio channel does the night watch use?,True,0.087,extractive
+q4,How far from the wooden pier is fueling banned?,True,0.16,extractive
+q5,Which spill kit is used for fueling spills?,True,0.0833,extractive
+q6,Which cheap models does simple routing use?,True,0.4444,extractive
+q7,Where do complex technical voices route?,True,0.4,extractive
+q8,What cost fields are logged per request?,True,0.5385,extractive
+q9,What injection phrase is blocked?,True,0.2727,extractive
+q10,When are refunds auto-approved?,True,0.2727,extractive
+q11,What happens to refunds of 50 dollars or more?,True,0.4167,extractive
+q12,What do angry complaints create?,True,0.1905,extractive
+q13,What kind of customer names are in seeded demo orders?,True,0.125,extractive
+q14,Who receives reports of lost radios?,True,0.1667,extractive
+q15,What is the capital of Mars?,False,0.0,extractive

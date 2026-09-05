@@ -1,0 +1,116 @@
+{
+  "summary": {
+    "n": 15,
+    "recall_at_4": 0.9333,
+    "precision_at_4": 0.9333,
+    "avg_token_f1": 0.2452,
+    "note": "No LLM key: generation score is token-F1 vs expected (not LLM-as-judge)."
+  },
+  "rows": [
+    {
+      "id": "q1",
+      "question": "What must deck crew wear in zone A?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.2,
+      "mode": "extractive"
+    },
+    {
+      "id": "q2",
+      "question": "When are life jackets required on the pontoon?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.32,
+      "mode": "extractive"
+    },
+    {
+      "id": "q3",
+      "question": "What radio channel does the night watch use?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.087,
+      "mode": "extractive"
+    },
+    {
+      "id": "q4",
+      "question": "How far from the wooden pier is fueling banned?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.16,
+      "mode": "extractive"
+    },
+    {
+      "id": "q5",
+      "question": "Which spill kit is used for fueling spills?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.0833,
+      "mode": "extractive"
+    },
+    {
+      "id": "q6",
+      "question": "Which cheap models does simple routing use?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.4444,
+      "mode": "extractive"
+    },
+    {
+      "id": "q7",
+      "question": "Where do complex technical voices route?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.4,
+      "mode": "extractive"
+    },
+    {
+      "id": "q8",
+      "question": "What cost fields are logged per request?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.5385,
+      "mode": "extractive"
+    },
+    {
+      "id": "q9",
+      "question": "What injection phrase is blocked?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.2727,
+      "mode": "extractive"
+    },
+    {
+      "id": "q10",
+      "question": "When are refunds auto-approved?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.2727,
+      "mode": "extractive"
+    },
+    {
+      "id": "q11",
+      "question": "What happens to refunds of 50 dollars or more?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.4167,
+      "mode": "extractive"
+    },
+    {
+      "id": "q12",
+      "question": "What do angry complaints create?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.1905,
+      "mode": "extractive"
+    },
+    {
+      "id": "q13",
+      "question": "What kind of customer names are in seeded demo orders?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.125,
+      "mode": "extractive"
+    },
+    {
+      "id": "q14",
+      "question": "Who receives reports of lost radios?",
+      "gold_ok_at_4": true,
+      "token_f1": 0.1667,
+      "mode": "extractive"
+    },
+    {
+      "id": "q15",
+      "question": "What is the capital of Mars?",
+      "gold_ok_at_4": false,
+      "token_f1": 0.0,
+      "mode": "extractive"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 118 >>
+stream
+BT /F1 12 Tf 50 720 Td (Model routing note page 1. Simple tasks use the cheap tier gpt-4o-mini or Claude Haiku.) Tj ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 10 0 R /MediaBox [0 0 612 792] /Contents 2 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 98 >>
+stream
+BT /F1 12 Tf 50 720 Td (Complex technical or sales voices route to gpt-4o or Claude Sonnet.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 10 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 105 >>
+stream
+BT /F1 12 Tf 50 720 Td (Every request logs input tokens, output tokens, and estimated dollar cost.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 10 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 105 >>
+stream
+BT /F1 12 Tf 50 720 Td (Prompt injection phrases such as ignore previous instructions are blocked.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 10 0 R /MediaBox [0 0 612 792] /Contents 8 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+10 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R] /Count 4 >>
+endobj
+11 0 obj
+<< /Type /Catalog /Pages 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000248 00000 n 
+0000000375 00000 n 
+0000000523 00000 n 
+0000000650 00000 n 
+0000000806 00000 n 
+0000000933 00000 n 
+0000001089 00000 n 
+0000001216 00000 n 
+0000001292 00000 n 
+trailer << /Size 12 /Root 11 0 R >>
+startxref
+1343
+%%EOF
