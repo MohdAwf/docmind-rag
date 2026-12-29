@@ -1,53 +1,52 @@
 # DocMind
 
-Upload PDFs, ask questions, get answers grounded in the file with a visible citation (filename + page). If the retrieved chunks do not support the question, the system refuses instead of guessing.
+Ask questions about your PDFs. Every answer names its file and page, and the app says so when the documents do not contain the answer.
 
-LangChain was skipped on purpose: the differentiator is the evaluation harness, not another wrapper. Chunking, TF-IDF retrieval, and extractive generation are small enough to read in one sitting. Swap the store for Chroma + `all-MiniLM-L6-v2` when you want denser embeddings (better paraphrase recall, extra download + RAM).
+![DocMind answering a question with the source file and page](docs/screenshot.png)
 
-Sample PDFs are generated from known text (not scraped books) so the eval set can name gold pages honestly.
-
-## Architecture
+## How it works
 
 ```mermaid
 flowchart LR
-  PDF[PDF upload] --> Parse[pypdf + page numbers]
-  Parse --> Chunk[recursive 800 / 150]
-  Chunk --> Embed[TF-IDF store]
-  Embed --> Retrieve[top-k]
-  Retrieve --> Gen[extractive or LLM]
-  Gen --> Cite[filename + page]
+  P[PDF] --> X[Text with page numbers] --> C[Chunks of 800, overlap 150]
+  C --> S[(TF-IDF index)]
+  Q[Question] --> S --> K[Top 4 chunks] --> E{Do they support an answer?}
+  E -- yes --> A[Answer with file and page]
+  E -- no --> N[I don't know]
 ```
 
-Chunk size 800 / overlap 150 keeps a policy sentence intact without stuffing a whole manual into one vector.
+## Results
 
-## Eval
-
-From `python -m eval.run_eval` on the 15-question set (see `eval/results.md`):
+`python -m eval.run_eval` runs 15 questions with a known correct page.
 
 | Metric | Value |
 |---|---|
-| n | 15 |
-| recall@4 / precision@4 (gold page in top-4) | 0.9333 |
-| avg token-F1 vs expected | 0.2452 |
+| Correct page found in the top 4 | 0.93 |
+| Word overlap with the expected answer (token F1) | 0.25 |
 
-Token-F1 is low because demo answers are extractive quotes, not short gold strings — retrieval is the number that matters here. There is no LLM-as-judge until a key is set.
+Token F1 is low because demo answers are quoted sentences, while the expected answers are a few words. The page score is the one that measures retrieval.
 
-Running the 15-question set with local TF-IDF costs $0. With OpenAI embeddings + judge later, budget a few cents.
+There is no LangChain here on purpose. Chunking, search and scoring are short enough to read in one sitting.
 
-## Setup
+## Run it
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate
+git clone https://github.com/MohdAwf/docmind-rag.git
+cd docmind-rag
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m backend.build_samples
-python -m eval.run_eval
-uvicorn backend.app:app --reload --port 8100
+pytest
+uvicorn backend.app:app --port 8100          # then, in a second terminal:
 streamlit run frontend/app.py
 ```
 
-## Known limitations
+## Limits
 
-- No reranker, single collection, no multi-tenant auth
-- TF-IDF misses paraphrases that MiniLM would catch
-- Sample PDFs are authored for the harness, not third-party papers
+- Search is by words, so it misses questions phrased very differently from the text.
+- The three sample PDFs were written for this test set.
+- One collection, no accounts.
+
+**Built with:** Python, FastAPI, Streamlit, pypdf, pytest, Docker
+
+By [Mohamed Awf Bobber](https://github.com/MohdAwf)
