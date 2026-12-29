@@ -26,7 +26,6 @@ def main() -> None:
     load_sample_docs()
     items = json.loads((ROOT / "eval" / "testset.json").read_text())
     rows = []
-    hits_at_k = 0
     judged = []
     for item in items:
         out = answer(item["question"], k=4)
@@ -39,8 +38,6 @@ def main() -> None:
                 s["filename"] == item["gold_filename"] and s["page"] == item["gold_page"]
                 for s in sources
             )
-        if gold_ok:
-            hits_at_k += 1
         f1 = token_f1(out["answer"], item["expected"])
         if item["gold_filename"] is None:
             f1 = 1.0 if out["answer"] == REFUSAL or out["answer"].startswith("I don't know") else 0.0
@@ -55,10 +52,14 @@ def main() -> None:
             }
         )
     n = len(items)
+    answerable = [r for r, i in zip(rows, items, strict=True) if i["gold_filename"] is not None]
+    unanswerable = [r for r, i in zip(rows, items, strict=True) if i["gold_filename"] is None]
     summary = {
         "n": n,
-        "recall_at_4": round(hits_at_k / n, 4),
-        "precision_at_4": round(hits_at_k / n, 4),
+        "answerable": len(answerable),
+        "page_found_at_4": round(sum(r["gold_ok_at_4"] for r in answerable) / len(answerable), 4),
+        "unanswerable": len(unanswerable),
+        "refused_correctly": round(sum(r["gold_ok_at_4"] for r in unanswerable) / len(unanswerable), 4),
         "avg_token_f1": round(sum(judged) / n, 4),
         "note": "No LLM key: generation score is token-F1 vs expected (not LLM-as-judge).",
     }
@@ -67,7 +68,7 @@ def main() -> None:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    md = ["# DocMind eval results\n", f"- n = {n}", f"- recall@4 = {summary['recall_at_4']}", f"- avg token-F1 = {summary['avg_token_f1']}", "", "| id | gold@4 | F1 | mode |", "|---|---|---|---|"]
+    md = ["# DocMind eval results\n", f"- n = {n}", f"- page found in top 4 = {summary['page_found_at_4']} of {summary['answerable']} answerable", f"- refused = {summary['refused_correctly']} of {summary['unanswerable']} unanswerable", f"- avg token-F1 = {summary['avg_token_f1']}", "", "| id | gold@4 | F1 | mode |", "|---|---|---|---|"]
     for r in rows:
         md.append(f"| {r['id']} | {r['gold_ok_at_4']} | {r['token_f1']} | {r['mode']} |")
     (ROOT / "eval" / "results.md").write_text("\n".join(md) + "\n")

@@ -1,8 +1,9 @@
 # DocMind eval results
 
 - n = 15
-- recall@4 = 0.9333
-- avg token-F1 = 0.2452
+- page found in top 4 = 1.0 of 14 answerable
+- refused = 1.0 of 1 unanswerable
+- avg token-F1 = 0.3118
 
 | id | gold@4 | F1 | mode |
 |---|---|---|---|
@@ -20,4 +21,4 @@
 | q12 | True | 0.1905 | extractive |
 | q13 | True | 0.125 | extractive |
 | q14 | True | 0.1667 | extractive |
-| q15 | False | 0.0 | extractive |
+| q15 | True | 1.0 | refuse |

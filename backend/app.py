@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -11,7 +12,14 @@ from backend.store import STORE
 ROOT = Path(__file__).resolve().parents[1]
 MAX = 10 * 1024 * 1024
 
-app = FastAPI(title="DocMind")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    load_sample_docs()  # so the first question works without an upload
+    yield
+
+
+app = FastAPI(title="DocMind", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:8501", "http://127.0.0.1:8501"],
@@ -38,13 +46,14 @@ async def ingest(file: UploadFile = File(...)):
     data = await file.read()
     if len(data) > MAX:
         raise HTTPException(400, "File exceeds 10MB cap")
-    tmp = ROOT / "chroma" / (file.filename or "upload.pdf")
+    name = Path((file.filename or "").replace("\\", "/")).name  # never a path from the client
+    tmp = ROOT / "chroma" / name
     tmp.parent.mkdir(exist_ok=True)
     tmp.write_bytes(data)
     pages = parse_pdf(tmp)
-    chunks = chunk_pages(file.filename or "upload.pdf", pages)
+    chunks = chunk_pages(name, pages)
     STORE.add(chunks)
-    return {"filename": file.filename, "pages": len(pages), "chunks": len(chunks)}
+    return {"filename": name, "pages": len(pages), "chunks": len(chunks)}
 
 
 @app.post("/ask")

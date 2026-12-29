@@ -13,4 +13,4 @@ q11,What happens to refunds of 50 dollars or more?,True,0.4167,extractive
 q12,What do angry complaints create?,True,0.1905,extractive
 q13,What kind of customer names are in seeded demo orders?,True,0.125,extractive
 q14,Who receives reports of lost radios?,True,0.1667,extractive
-q15,What is the capital of Mars?,False,0.0,extractive
+q15,What is the capital of Mars?,True,1.0,refuse

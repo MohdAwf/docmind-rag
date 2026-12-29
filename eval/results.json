@@ -1,9 +1,11 @@
 {
   "summary": {
     "n": 15,
-    "recall_at_4": 0.9333,
-    "precision_at_4": 0.9333,
-    "avg_token_f1": 0.2452,
+    "answerable": 14,
+    "page_found_at_4": 1.0,
+    "unanswerable": 1,
+    "refused_correctly": 1.0,
+    "avg_token_f1": 0.3118,
     "note": "No LLM key: generation score is token-F1 vs expected (not LLM-as-judge)."
   },
   "rows": [
@@ -108,9 +110,9 @@
     {
       "id": "q15",
       "question": "What is the capital of Mars?",
-      "gold_ok_at_4": false,
-      "token_f1": 0.0,
-      "mode": "extractive"
+      "gold_ok_at_4": true,
+      "token_f1": 1.0,
+      "mode": "refuse"
     }
   ]
 }
