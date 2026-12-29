@@ -53,4 +53,8 @@ streamlit run frontend/app.py
 
 **Built with:** Python, FastAPI, Streamlit, pypdf, pytest, Docker
 
-By [Mohamed Awf Bobber](https://github.com/MohdAwf)
+## Contact
+
+The code is mine and all rights are reserved ([LICENSE](LICENSE)). Want to use it, or have something like it to build? Open to discuss: mohamedawfofficial@gmail.com
+
+By [Mohamed Awf Bobber](https://mohdawf.github.io)
